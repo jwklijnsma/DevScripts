@@ -1,0 +1,53 @@
+{
+  "name": "AliasVault",
+  "slug": "aliasvault",
+  "categories": [
+    6
+  ],
+  "date_created": "2026-12-19",
+  "type": "ct",
+  "platforms": ["pve"],
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 443,
+  "documentation": "https://docs.aliasvault.net/",
+  "website": "https://aliasvault.net/",
+  "repository": "https://github.com/aliasvault/aliasvault",
+  "architectures": [
+    "amd64"
+  ],
+  "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/aliasvault.webp",
+  "description": "AliasVault is a self-hosted, end-to-end encrypted password manager with a built-in email alias service. It generates a unique identity and email address per site and receives the mail on its own SMTP server, with browser extensions and mobile apps as clients.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/aliasvault.sh",
+      "config_path": "/opt/aliasvault_data/.env",
+      "resources": {
+        "cpu": 2,
+        "ram": 3072,
+        "hdd": 10,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": "admin",
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "The admin portal is at /admin. The admin password is ADMIN_PASSWORD in /opt/aliasvault_data/.env.",
+      "type": "info"
+    },
+    {
+      "text": "The site uses a self-signed certificate; open the https:// URL and accept it. Registration is open by default (PUBLIC_REGISTRATION_ENABLED in the .env).",
+      "type": "warning"
+    },
+    {
+      "text": "The server is installed from release builds of jwklijnsma/aliasvault-lxc, which follows upstream releases, because upstream ships Docker images only.",
+      "type": "info"
+    }
+  ]
+}
